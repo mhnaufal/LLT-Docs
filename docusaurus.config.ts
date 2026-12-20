@@ -2,15 +2,15 @@ import type * as Preset from '@docusaurus/preset-classic';
 import type { Config } from '@docusaurus/types';
 import { themes as prismThemes } from 'prism-react-renderer';
 
-// GitHub Pages project site: https://mhnaufal.github.io/LLT-Docs/.
-// The baseUrl is case-sensitive in the generated links.
+// Hosted on Vercel at the domain root: https://llt-docs.vercel.app/
+// The GitHub Pages project site (…github.io/LLT-Docs/) is not used, so baseUrl is "/".
 const config: Config = {
   title: 'Live Local Translator',
   tagline: 'Translate the text on your screen, offline, in an overlay.',
   favicon: 'img/logo.png',
 
-  url: 'https://mhnaufal.github.io',
-  baseUrl: '/LLT-Docs/',
+  url: 'https://llt-docs.vercel.app',
+  baseUrl: '/',
   organizationName: 'mhnaufal',
   projectName: 'LLT-Docs',
   trailingSlash: false,

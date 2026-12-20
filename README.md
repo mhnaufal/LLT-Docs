@@ -1,9 +1,9 @@
 # LLT Docs
 
 User documentation for **Live Local Translator**, its browser add-on **LLT Caption Tap**, and the game tap companion
-**LLT Game Injection**. Built with Docusaurus 3 and published to GitHub Pages.
+**LLT Game Injection**. Built with Docusaurus 3 and hosted on Vercel.
 
-The site is live at <https://mhnaufal.github.io/LLT-Docs/>.
+The site is live at <https://llt-docs.vercel.app/>.
 
 ## Read the guide
 
@@ -24,7 +24,7 @@ npm install
 npm start
 ```
 
-The dev server opens at <http://localhost:3000/LLT-Docs/>.
+The dev server opens at <http://localhost:3000/>.
 
 Build and serve the production output:
 
@@ -35,9 +35,16 @@ npm run serve
 
 ## Publish
 
-Pushing to `main` runs `.github/workflows/deploy.yml`. The workflow builds the site and deploys it to GitHub Pages.
+Vercel hosts the site. A push to `main` starts a new Vercel deployment with no extra step.
 
-For the first deploy, set the repository setting **Settings → Pages → Source** to **GitHub Actions**.
+Vercel needs these project settings: framework preset **Docusaurus**, build command `npm run build`, output
+directory `build`, install command `npm ci`.
+
+The `baseUrl` in `docusaurus.config.ts` is `/` because the site sits at the domain root. If the site ever moves to a
+sub-path, change `baseUrl` and `url` together.
+
+`.github/workflows/build.yml` runs `npm ci` and `npm run build` on every push and pull request. It checks the build
+only; it does not deploy.
 
 ## Working on the text
 
