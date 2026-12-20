@@ -1,0 +1,9 @@
+{
+  "label": "Game tap (LLT Game Injection)",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "title": "Game tap",
+    "description": "Read a game's own text with LLT Game Injection, the separate companion for single-player Unity and Unreal games."
+  }
+}

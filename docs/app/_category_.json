@@ -1,0 +1,9 @@
+{
+  "label": "The app",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "title": "The app",
+    "description": "Install the Windows app, learn the five input modes, the overlay, and the language pairs."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "Browser add-on (LLT Caption Tap)",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "title": "Browser add-on",
+    "description": "Send the caption line of a video page to the app, from Chrome, Edge or Firefox."
+  }
+}

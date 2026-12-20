@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+
+# production build
+/build
+/.docusaurus
+
+# generated files
+.docusaurus
+.cache-loader
+
+# misc
+.DS_Store
+desktop.ini
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# local logs
+*.log
+*.err
+
+# editors
+.vscode/*
+!.vscode/settings.json
+.idea
+*.swp
