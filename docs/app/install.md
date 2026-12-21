@@ -29,3 +29,6 @@ The app is distributed through the Microsoft Store. The Store submission is stil
 - [Input modes](./modes.md): Snip, Paste, Open file, Type, Live.
 - [Languages](./languages.md): which pairs are included and how to add another one.
 - [Settings](./settings.md): overlay style, colours, and the game tap switch.
+- [Hotkeys](./hotkeys.md): the five global hotkeys.
+- [Profiles and regions](./profiles.md): save a setup per game.
+- [Dictionary](./dictionary.md): your own pre-translated lines.
