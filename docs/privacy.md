@@ -38,6 +38,10 @@ The full policy is on its own page: [the LLT Caption Tap privacy policy](https:/
 | Does the companion change game files? | No for the tap itself. The optional UE4SS route for Unreal games places a mod folder in the game directory |
 | What does the companion write? | A capture file and a log file, in your Documents folder, only when you use it |
 
+## This documentation website
+
+This site uses **Vercel Web Analytics**. It counts page views in aggregate and uses no cookies and no identifiers. It does not track you across other sites. The app, the add-on and the game tap have no telemetry of any kind; this applies to the website only.
+
 ## Support and contact
 
 Write to [mhnpratama@gmail.com](mailto:mhnpratama@gmail.com).

@@ -46,6 +46,9 @@ sub-path, change `baseUrl` and `url` together.
 `.github/workflows/build.yml` runs `npm ci` and `npm run build` on every push and pull request. It checks the build
 only; it does not deploy.
 
+Page views are counted by Vercel Web Analytics (`@vercel/analytics`, injected in `src/theme/Root.tsx` with the
+current route). The site uses no cookies. Turn the feature on in the Vercel project under **Analytics**.
+
 ## Working on the text
 
 - One idea per sentence. Keep sentences short.
