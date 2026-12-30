@@ -27,7 +27,7 @@ The three parts handle data in the same way: on your computer only. There is no 
 | Does the add-on make network requests? | No. There is no server, no analytics and no cookies |
 | Does the add-on store anything? | No. It uses no storage API and no cookies |
 
-The full policy is on its own page: [the LLT Caption Tap privacy policy](https://mhnaufal.vercel.app/privacy/llt-caption-tap).
+The full policy is on its own page: [the LLT Caption Tap privacy policy](./browser-addon/privacy-policy.md).
 
 ## LLT Game Injection (game tap)
 

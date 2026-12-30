@@ -50,4 +50,4 @@ There is nothing to configure in the add-on. The app's installer registers the n
 
 ## Privacy
 
-The caption text goes from the page to the app on your own machine and nowhere else. The policy is at [the LLT Caption Tap privacy policy](https://mhnaufal.vercel.app/privacy/llt-caption-tap).
+The caption text goes from the page to the app on your own machine and nowhere else. The policy is at [the LLT Caption Tap privacy policy](./privacy-policy.md).
