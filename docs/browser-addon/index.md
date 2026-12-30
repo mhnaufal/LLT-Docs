@@ -29,7 +29,7 @@ description: Install LLT Caption Tap in Chrome, Edge or Firefox, and understand 
 
 | Browser | Store |
 | --- | --- |
-| Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/epbohohaglajnkhajhoagafkbodnln) |
+| Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/epbohohaglajnjkhajhjoagafkbodnln) |
 | Microsoft Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/gdfkcnbkfmmjccemjalkgnochflidblp) |
 | Firefox | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/llt-caption-tap/) |
 
