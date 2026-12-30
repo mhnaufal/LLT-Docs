@@ -42,6 +42,8 @@ The full policy is on its own page: [the LLT Caption Tap privacy policy](https:/
 
 This site uses **Vercel Web Analytics**. It counts page views in aggregate and uses no cookies and no identifiers. It does not track you across other sites. The app, the add-on and the game tap have no telemetry of any kind; this applies to the website only.
 
+The [feedback page](./feedback.md) has an optional form. It is a Google Form, so it runs on Google's servers. The form is not loaded until you press **Show the form**; if you do not press it, this page sends nothing to Google. If you send an answer, Google stores it in a private Google Sheet that only the developer can open, and the developer gets an email notification. The form does not require an account and does not collect your email address; the email field is optional and only used to reply. The app itself still sends nothing: this applies to the website only.
+
 ## Support and contact
 
 Write to [mhnpratama@gmail.com](mailto:mhnpratama@gmail.com).

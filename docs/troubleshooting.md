@@ -44,6 +44,7 @@ The companion and the app speak different versions of the verdict protocol. The 
 
 ## Where to get help
 
+- Feedback form: [Suggestions and feedback](./feedback.md)
 - Email: [mhnpratama@gmail.com](mailto:mhnpratama@gmail.com)
 - Game tap issues: [LLT-Game-Injection issues](https://github.com/mhnaufal/LLT-Game-Injection/issues)
 - Documentation issues: [LLT-Docs issues](https://github.com/mhnaufal/LLT-Docs/issues)

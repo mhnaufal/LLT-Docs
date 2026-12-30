@@ -104,6 +104,7 @@ const config: Config = {
           items: [
             { label: 'Troubleshooting', to: '/docs/troubleshooting' },
             { label: 'FAQ', to: '/docs/faq' },
+            { label: 'Feedback', to: '/docs/feedback' },
             { label: 'Privacy', to: '/docs/privacy' },
           ],
         },

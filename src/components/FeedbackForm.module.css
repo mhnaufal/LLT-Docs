@@ -1,0 +1,46 @@
+.feedback {
+  margin: 1.5rem 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.link {
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}
+
+.frame {
+  margin-top: 1rem;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  /* The Google Form is light: keep its own white card in both site themes. */
+  background: #ffffff;
+  color-scheme: light;
+}
+
+.iframe {
+  display: block;
+  width: 100%;
+  min-height: 1050px;
+  border: 0;
+  background: #ffffff;
+}
+
+/* At phone width the fields stack, so the form needs more height. */
+@media (max-width: 480px) {
+  .iframe {
+    min-height: 1350px;
+  }
+}
