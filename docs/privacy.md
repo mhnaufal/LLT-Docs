@@ -18,6 +18,12 @@ The three parts handle data in the same way: on your computer only. There is no 
 | Is the recognised text written to a log? | No. Release builds do not log recognised text |
 | What is written to a log? | Geometry, counts and timings |
 
+## The free test version installer
+
+The one-line installer on the [install page](./app/install.md#install-the-free-test-version) downloads the script and a small file with the current version (`latest.json`) from this documentation site. It downloads the app package and the Windows frameworks from a file host, Cloudflare R2.
+
+These are ordinary file downloads. The requests carry the same information as any download, such as your IP address and the user agent of the download tool. The script sends no other data about you: no usage data, no account and no device identifier. The files are checked on your PC (size and SHA-256).
+
 ## LLT Caption Tap (browser add-on)
 
 | Question | Answer |

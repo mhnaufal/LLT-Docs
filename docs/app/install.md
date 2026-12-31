@@ -9,7 +9,7 @@ description: Requirements, install the free test version, the Microsoft Store la
 ## Requirements
 
 - Windows 11 (build 22000 or newer), 64-bit.
-- An NVIDIA GPU is optional. When one is present, the app uses CUDA. Otherwise it uses the CPU.
+- An NVIDIA GPU is optional. The CUDA package uses a supported NVIDIA card. Every other PC uses the CPU package.
 
 Nothing else is needed. The OCR and translation engines, and the default language pair, are inside the app package.
 
@@ -21,12 +21,13 @@ The app is not in the Microsoft Store yet. A free test version is available now:
 
 The free test version is the same app. It has every feature and no monthly limit. The Microsoft Store will be the normal way to install the app later.
 
-The free test version is a test build. It translates until a date 30 days after its build date. **Settings > About** shows the date on the Version row. After that date, translation stops. The app still opens and keeps your settings and models. A newer test build translates again: run the same line as below.
+The free test version is a test build. It translates until a date 30 days after its build date. **Settings > About** shows the date on the Version row. After that date, translation stops. The app still opens and keeps your settings and models. When a newer test build is published, run the same line again. If the installer says 'A newer one is coming', there is no newer build yet.
 
 ### What you need
 
 - 64-bit Windows 11, build 22000 or newer (x64). ARM64 Windows is not supported.
 - A normal user account.
+- You also need to be an administrator of this PC, or know an administrator password, to add the test certificate once.
 
 ### Install
 
@@ -40,7 +41,7 @@ The free test version is a test build. It translates until a date 30 days after 
 3. Read the plan. The installer shows the package it will install, for example `1.1.0-cpu` or `1.1.0-cuda`, and the reason for the choice.
 4. Answer the question. Type `Y` to install, `N` to cancel, or type `cpu` or `cuda` to choose the other package.
 5. The installer downloads the package and the Windows frameworks, then checks them. The download can take a long time. The check can take a few minutes, in particular for the CUDA package.
-6. Windows shows an administrator prompt to add the test certificate. Select **Yes**. This prompt comes after the download, so look at the PC again after a while. If the certificate is already on this PC, no prompt appears.
+6. Windows shows an administrator prompt that names Windows PowerShell, to add the test certificate. Select **Yes**. This prompt comes after the download, so look at the PC again after a while. If the certificate is already on this PC, no prompt appears.
 7. Wait until the installer says that the app is installed.
 8. Start the app from the Start menu: **Live Local Translator**.
 
@@ -69,11 +70,15 @@ In plain words: this PC will then trust every package that is signed with that k
 
 The app itself is installed with your normal user account, not as an administrator.
 
+The certificate stays on this PC after the app is uninstalled and after the test version ends. If you stop testing, remove it (see [Uninstall](#uninstall)). Keep it only if you will install a test build again.
+
 If you select **No** at the administrator prompt, the app and the certificate are not installed. The downloaded files stay in `%LOCALAPPDATA%\LiveLocalTranslator-setup`, so you can run the line again without a new download. To delete them, remove that folder.
 
 ### Update
 
 To update to a newer test build, run the same line again. The installer keeps the package type that you have. For example, a PC with `1.1.0-cpu` gets the CPU package of the new release. Your settings, dictionary and models stay.
+
+To switch the package type after the install, no question appears. The installer shows a line to paste. Paste that line to switch between the CPU and CUDA packages.
 
 ### Uninstall
 
@@ -85,12 +90,15 @@ Uninstalling removes the app and the data that the app kept for you: settings, t
 The app also writes a few things outside its own data:
 
 - the folder `%LOCALAPPDATA%\LiveLocalTranslator` (two caption host files for the browser add-on);
+- the folder `%LOCALAPPDATA%\LiveLocalTranslator-setup` (the installer's downloads; it is normally removed after a successful install);
 - the file `%LOCALAPPDATA%\llt-register.log`;
 - three registry keys under `HKEY_CURRENT_USER`: `Software\Google\Chrome\NativeMessagingHosts\com.llt.tap`, `Software\Microsoft\Edge\NativeMessagingHosts\com.llt.tap` and `Software\Mozilla\NativeMessagingHosts\com.llt.tap`.
 
 These items do not stop the app from being removed. To remove them too, after the uninstall:
 
-3. Press Windows+R, type `%LOCALAPPDATA%` and press Enter. Delete the folder `LiveLocalTranslator` and the file `llt-register.log`.
+If another copy of Live Local Translator is on this PC, skip steps 3 and 4.
+
+3. Press Windows+R, type `%LOCALAPPDATA%` and press Enter. Delete the folders `LiveLocalTranslator` and `LiveLocalTranslator-setup` (if it is there), and the file `llt-register.log`.
 4. Open a PowerShell window and run this line to delete the three registry keys:
 
    ```powershell
@@ -104,7 +112,7 @@ To remove the test certificate too:
 3. The window lists certificates by name. Find the certificate that is issued to LENOVO and open it.
 4. Select the **Details** tab and find **Thumbprint**. Compare it with `24D44170B42D4237A71E0DA7B0E7B17C0F8C7829`. Only if it is the same certificate: close the window, right-click the certificate and select **Delete**.
 
-You can keep the certificate if you will install a test build again.
+The certificate stays on this PC after the uninstall and after the test version ends. If you stop testing, remove it. Keep it only if you will install a test build again.
 
 ## Run it the first time
 

@@ -47,7 +47,7 @@ The companion and the app speak different versions of the verdict protocol. The 
 - **The download stops or is slow.** Run the same line again. The installer continues from the files already in `%LOCALAPPDATA%\LiveLocalTranslator-setup`.
 - **Not enough free space.** Free space on the system drive (C:), then run the same line again.
 - **The script says the package is already installed.** The same version is already on this PC, and nothing changed. To switch between the CPU and CUDA packages, run the line that the message shows.
-- **Live Local Translator is open during an update.** Close the app, then run the same line again. The installer never closes the app for you.
+- **Live Local Translator is open during an update.** Close the app, then press Enter in the PowerShell window. If the app is still open, the installer stops. Run the same line again.
 - **The message says the test build ended on a date.** The 30 days of this test build are over. The app still opens and keeps your data, but it translates nothing. Install a newer test build when one is available: run the same line again.
 - **You selected No at the administrator prompt.** The app and the certificate were not installed. The downloaded files stay on the PC, so you can run the same line again without a new download.
 

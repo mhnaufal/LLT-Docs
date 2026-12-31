@@ -419,6 +419,9 @@ function Get-LltVerifiedFile {
         & $curl.Source -q --location --fail --retry 3 --retry-delay 2 --proto $proto --proto-redir $proto --continue-at - --output $part $Url
         if ($LASTEXITCODE -ne 0) { throw "The download of $Name failed (curl exit code $LASTEXITCODE). Run the command again to resume it." }
     }
+    # The check runs here, inside the download function, after this file has arrived and before the next one is
+    # fetched. The caller prints "Downloading..." first.
+    Write-Host 'Checking the downloaded files (this can take a few minutes)...'
     $got = (Get-Item -LiteralPath $part).Length
     if ($got -ne $Size) {
         Remove-Item -LiteralPath $part -Force
@@ -646,7 +649,7 @@ function Invoke-LltInstall {
     # --- 6 and 7. Download to the setup folder, check size and SHA-256, rename
     $folder = Join-Path $root $label
     if (-not (Test-Path -LiteralPath $folder)) { New-Item -ItemType Directory -Path $folder -Force | Out-Null }
-    Write-Host 'Checking the downloaded files (this can take a few minutes)...'
+    Write-Host 'Downloading...'
     $pkgPath = Get-LltVerifiedFile ([string]$pkg.url) ([string]$pkg.name) ([long]$pkg.size) ([string]$pkg.sha256) $folder $localTest
     $depPaths = @()
     foreach ($d in @($m.dependencies)) {
