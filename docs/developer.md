@@ -40,4 +40,4 @@ The add-on is two plain, unminified scripts plus a manifest. There is no build s
 
 ## Licence
 
-MIT for the code. See [Licence](./licence.md).
+The app is all rights reserved and free to use for testing. The browser add-on and the game tap companion are MIT. See [Licence](./licence.md).

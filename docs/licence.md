@@ -8,7 +8,9 @@ description: The licence of the code, the models and the third-party components.
 
 ## Code
 
-The app, the browser add-on and the game tap companion are licensed under the MIT licence.
+The app is all rights reserved and free to use for testing. Its full licence text is the `LICENSE` file in the app repository.
+
+The browser add-on (LLT Caption Tap) and the game tap companion (LLT Game Injection) are licensed under the MIT licence.
 
 ## Translation models
 
