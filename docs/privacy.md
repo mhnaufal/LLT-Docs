@@ -22,10 +22,10 @@ The three parts handle data in the same way: on your computer only. There is no 
 
 | Question | Answer |
 | --- | --- |
-| What does the add-on read? | The caption line that the page is showing: YouTube caption nodes, or the page's own HTML5 `<track>` cues |
+| What does the add-on read? | The caption line that the page is showing: YouTube caption nodes, the page's own HTML5 `<track>` cues, or the visible caption line painted by the page's video player (for example Kaltura, Video.js, JW Player, Shaka or Plyr). While the Video view is open it reads the video in every open tab: the transcript, title, playback position, duration, speed, paused and advert state, and the page address. Only the data of the tab shown in the Video view goes to the app. The caption line is read from every tab and frame, with the Video view open or closed |
 | Where does that text go? | To the app on the same computer, through the browser's native messaging channel |
-| Does the add-on make network requests? | No. There is no server, no analytics and no cookies |
-| Does the add-on store anything? | No. It uses no storage API and no cookies |
+| Does the add-on make network requests? | Only while the Video view is open: it can request the page's own caption file again from the same address the page loaded it from. No server, no analytics and no cookies |
+| Does the add-on store anything? | No persistent storage and no cookies. While it changes a captions control it keeps a short note of your caption setting in the tab's session storage, and removes it once the control is put back. With the Video view closed it only notes caption-file addresses in the page's memory |
 
 The full policy is on its own page: [the LLT Caption Tap privacy policy](./browser-addon/privacy-policy.md).
 
