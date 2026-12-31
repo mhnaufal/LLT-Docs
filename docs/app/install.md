@@ -1,7 +1,7 @@
 ---
 title: Install the app
 sidebar_position: 1
-description: Requirements, installation from the Microsoft Store, and the first translation.
+description: Requirements, install the free test version, the Microsoft Store later, and the first translation.
 ---
 
 # Install the app
@@ -15,7 +15,7 @@ Nothing else is needed. The OCR and translation engines, and the default languag
 
 ## Install
 
-The app is distributed through the Microsoft Store. The Store submission is still open; this page will name the Store listing when it is live.
+The app is not in the Microsoft Store yet. A free test version is available now: see [Install the free test version](#install-the-free-test-version). The Microsoft Store will be the normal way to install the app later.
 
 ## Install the free test version
 
@@ -26,8 +26,7 @@ The free test version is a test build. It translates until a date 30 days after 
 ### What you need
 
 - 64-bit Windows 11, build 22000 or newer (x64). ARM64 Windows is not supported.
-- `curl.exe`. Windows 11 includes it.
-- A normal user account. Do not run the installer as the SYSTEM account.
+- A normal user account.
 
 ### Install
 
@@ -40,11 +39,12 @@ The free test version is a test build. It translates until a date 30 days after 
 
 3. Read the plan. The installer shows the package it will install, for example `1.1.0-cpu` or `1.1.0-cuda`, and the reason for the choice.
 4. Answer the question. Type `Y` to install, `N` to cancel, or type `cpu` or `cuda` to choose the other package.
-5. Windows shows an administrator prompt to add the test certificate. Select **Yes**.
-6. Wait for the download and the install to finish.
-7. Start the app from the Start menu: **Live Local Translator**.
+5. The installer downloads the package and the Windows frameworks, then checks them. The download can take a long time. The check can take a few minutes, in particular for the CUDA package.
+6. Windows shows an administrator prompt to add the test certificate. Select **Yes**. This prompt comes after the download, so look at the PC again after a while. If the certificate is already on this PC, no prompt appears.
+7. Wait until the installer says that the app is installed.
+8. Start the app from the Start menu: **Live Local Translator**.
 
-The download is about DOWNLOAD_SIZE_CPU MB for the CPU package and about DOWNLOAD_SIZE_CUDA MB for the CUDA package. The installer also downloads the Windows frameworks that the app needs.
+The download is about DOWNLOAD_SIZE_CPU MB for the CPU package and about DOWNLOAD_SIZE_CUDA MB for the CUDA package. The installer also downloads the Windows frameworks that the app needs. Free disk space needed: about FREE_SPACE_CPU for the CPU package and about FREE_SPACE_CUDA for the CUDA package.
 
 The installer script is not signed. You can read it first at https://llt-docs.vercel.app/install.ps1.
 
@@ -65,11 +65,11 @@ The version names are `1.1.0-cpu` and `1.1.0-cuda` for release 1.1.0. **Settings
 
 Windows installs an app only when a trusted certificate signs it. Microsoft does not issue the certificate that signs this test app. So the installer adds the public part of that certificate to the **Trusted People** certificate store on this PC. Windows shows one administrator prompt for this step.
 
-In plain words: this PC will then trust every package that is signed with that key. Only add this certificate if you test the free test version. Do not add it on a PC that you cannot change later.
+In plain words: this PC will then trust every package that is signed with that key. Only add this certificate if you test the free test version. Do not install it on a PC that belongs to somebody else, for example a work PC, without permission.
 
 The app itself is installed with your normal user account, not as an administrator.
 
-If you select **No** at the administrator prompt, nothing changes on this PC.
+If you select **No** at the administrator prompt, the app and the certificate are not installed. The downloaded files stay in `%LOCALAPPDATA%\LiveLocalTranslator-setup`, so you can run the line again without a new download. To delete them, remove that folder.
 
 ### Update
 
@@ -79,12 +79,32 @@ To update to a newer test build, run the same line again. The installer keeps th
 
 1. Open **Settings > Apps > Installed apps**.
 2. Select **Live Local Translator**, then select **Uninstall**.
-3. To remove the test certificate too, press Windows+R, type `certlm.msc` and press Enter.
-4. Open **Trusted People > Certificates**.
-5. Find the certificate with thumbprint `24D44170B42D4237A71E0DA7B0E7B17C0F8C7829`. The window shows it with spaces and starts with `24 d4 41 70`.
-6. Right-click the certificate and select **Delete**.
 
-You can keep the certificate if you will install a test build again. The app is removed either way.
+Uninstalling removes the app and the data that the app kept for you: settings, the translation cache and any language models that you downloaded. A dictionary file that you selected from your own folder stays where you put it. The Windows frameworks stay installed.
+
+The app also writes a few things outside its own data:
+
+- the folder `%LOCALAPPDATA%\LiveLocalTranslator` (two caption host files for the browser add-on);
+- the file `%LOCALAPPDATA%\llt-register.log`;
+- three registry keys under `HKEY_CURRENT_USER`: `Software\Google\Chrome\NativeMessagingHosts\com.llt.tap`, `Software\Microsoft\Edge\NativeMessagingHosts\com.llt.tap` and `Software\Mozilla\NativeMessagingHosts\com.llt.tap`.
+
+These items do not stop the app from being removed. To remove them too, after the uninstall:
+
+3. Press Windows+R, type `%LOCALAPPDATA%` and press Enter. Delete the folder `LiveLocalTranslator` and the file `llt-register.log`.
+4. Open a PowerShell window and run this line to delete the three registry keys:
+
+   ```powershell
+   Remove-Item 'HKCU:\Software\Google\Chrome\NativeMessagingHosts\com.llt.tap','HKCU:\Software\Microsoft\Edge\NativeMessagingHosts\com.llt.tap','HKCU:\Software\Mozilla\NativeMessagingHosts\com.llt.tap' -ErrorAction SilentlyContinue
+   ```
+
+To remove the test certificate too:
+
+1. Press Windows+R, type `certlm.msc` and press Enter. Windows asks for administrator permission.
+2. Open **Trusted People > Certificates**.
+3. The window lists certificates by name. Find the certificate that is issued to LENOVO and open it.
+4. Select the **Details** tab and find **Thumbprint**. Compare it with `24D44170B42D4237A71E0DA7B0E7B17C0F8C7829`. Only if it is the same certificate: close the window, right-click the certificate and select **Delete**.
+
+You can keep the certificate if you will install a test build again.
 
 ## Run it the first time
 

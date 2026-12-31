@@ -28,7 +28,7 @@ Use it on single-player games that you own.
 
 ## Why the app does not inject
 
-The app is in the Microsoft Store. Store policy treats process injection as unsafe, and anti-cheat systems treat it the same way. For that reason the app never injects. The injection lives in this separate, free tool that you download and start by hand.
+The app is built for the Microsoft Store. Store policy treats process injection as unsafe, and anti-cheat systems treat it the same way. For that reason the app never injects. The injection lives in this separate, free tool that you download and start by hand.
 
 ## Experimental status
 

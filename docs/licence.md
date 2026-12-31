@@ -20,4 +20,6 @@ The game tap companion uses third-party components, including MinHook and UE4SS.
 
 ## Tiers
 
-The plan is a free tier and a one-time paid unlock. The terms are not announced yet.
+The free test version has every feature and no monthly limit. It is a test build: it stops translating 30 days after its build date.
+
+A paid unlock is planned. Its price and limits are not decided yet.

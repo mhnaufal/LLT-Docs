@@ -15,7 +15,7 @@ const features: Feature[] = [
   {
     title: 'The app',
     to: '/docs/app/install',
-    text: 'Snip, paste, open a file, type, or watch a region live. Offline OCR and offline translation, shown in its own on-top overlay.',
+    text: 'Snip, paste, open a file, type, or watch a region live. Offline OCR and offline translation, shown in its own on-top overlay. Free test version available now.',
   },
   {
     title: 'Browser add-on',

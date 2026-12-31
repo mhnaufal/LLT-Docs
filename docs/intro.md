@@ -14,7 +14,7 @@ description: What Live Local Translator is, what its three parts are, and where 
 
 | Part | What it does | Where to get it |
 | --- | --- | --- |
-| **The app** | Captures a **region** of the screen, reads the text, translates it, shows the overlay | Microsoft Store (release pending) |
+| **The app** | Captures a **region** of the screen, reads the text, translates it, shows the overlay | [Free test version](./app/install.md#install-the-free-test-version) now; Microsoft Store later |
 | **Browser add-on**: LLT Caption Tap | Sends the caption line of a video page straight to the app | Chrome Web Store, Microsoft Edge Add-ons, Firefox Add-ons |
 | **Game tap**: LLT Game Injection | Sends the text a running game displays straight to the app | [GitHub Releases](https://github.com/mhnaufal/LLT-Game-Injection/releases) |
 

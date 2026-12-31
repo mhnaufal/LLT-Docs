@@ -673,8 +673,8 @@ function Invoke-LltInstall {
     if (-not (Test-LltCertTrusted $certThumbprint)) {
         Write-Host "Adding the Live Local Translator certificate to this PC's Trusted People store. Windows will ask for administrator permission."
         try { Add-LltCertificateElevated $certBase64 }
-        catch { Write-Host "The certificate was not added: $($_.Exception.Message). Nothing was changed."; return }
-        if (-not (Test-LltCertTrusted $certThumbprint)) { Write-Host 'The certificate was not added. Nothing was changed.'; return }
+        catch { Write-Host "The certificate was not added: $($_.Exception.Message). The app was not installed. The downloaded files stay in $folder, so you can run the line again without a new download."; return }
+        if (-not (Test-LltCertTrusted $certThumbprint)) { Write-Host "The certificate was not added. The app was not installed. The downloaded files stay in $folder, so you can run the line again without a new download."; return }
     }
 
     # --- 10. Install as the normal user, never elevated

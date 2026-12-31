@@ -24,7 +24,7 @@ description: Install LLT Caption Tap in Chrome, Edge or Firefox, and understand 
 
 ## Requirements
 
-- The app installed on the same computer. The add-on is an optional helper: without the app, it stays idle and silent.
+- The app installed on the same computer. [Install the free test version](../app/install.md#install-the-free-test-version). The add-on is an optional helper: without the app, it stays idle and silent.
 - A video page with subtitles: YouTube with captions on, any HTML5 video with a `<track>`, or a page whose video player paints captions (for example Kaltura, Video.js, JW Player, Shaka or Plyr).
 
 ## Install
@@ -35,7 +35,7 @@ description: Install LLT Caption Tap in Chrome, Edge or Firefox, and understand 
 | Microsoft Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/gdfkcnbkfmmjccemjalkgnochflidblp) |
 | Firefox | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/llt-caption-tap/) |
 
-There is nothing to configure in the add-on. The app's installer registers the native host that the browser connects to.
+There is nothing to configure in the add-on. The app registers its native host itself on its first start; the browser connects to that host.
 
 ## Use it
 

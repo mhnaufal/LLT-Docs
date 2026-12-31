@@ -1,7 +1,7 @@
 ---
 title: FAQ
 sidebar_position: 6
-description: Short answers about offline use, models, games, audio and tiers.
+description: Short answers about offline use, models, games, audio and versions.
 ---
 
 # FAQ
@@ -24,7 +24,7 @@ CUDA is supported. AMD and Intel GPUs run on the CPU path, without GPU accelerat
 
 ## Does the app inject into games?
 
-No. The app is in the Microsoft Store and never injects. The optional game tap is a separate program that you download and start yourself. See [Game tap](./game-tap/index.md).
+No. The app never injects. The app is built for the Microsoft Store, and a free test version is available now: see [Install the free test version](./app/install.md#install-the-free-test-version). The optional game tap is a separate program that you download and start yourself. See [Game tap](./game-tap/index.md).
 
 ## Can I use the game tap on an online game?
 
@@ -40,4 +40,6 @@ The binaries are unsigned and an injector looks like malware to a heuristic scan
 
 ## Is there a paid version?
 
-The plan is a free tier with a monthly limit and a one-time paid unlock. The exact limits are not final. This page will describe the tiers when they are decided.
+A free test version is available now. It has every feature and no monthly limit. It is a test build: it stops translating 30 days after its build date. The app still opens and keeps your data.
+
+A one-time paid unlock is planned. Its price and limits are not decided yet.
