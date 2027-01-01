@@ -46,6 +46,8 @@ There is no installer. The unpacked folder is the program.
 
    If a line says `MISSING`, the archive was not unpacked completely. Download it again.
 
+   **Unity Mono games:** the 0.1.0 archive does not include `LltTap.Managed.dll`, which `LltTap.Native.dll` starts. The check still says `exists` for `unity.mono`, because it only looks for `LltTap.Native.dll`. Unity Mono games do not work with the current download. Unity IL2CPP games and Unreal Engine 4.27 and 5.4 games are not affected.
+
 ## Run with a game
 
 1. Start the game.
@@ -68,7 +70,7 @@ To stop, stop Live in the app or close `tapdriver.exe`.
 | --- | --- |
 | `tapdriver.exe` | Attaches to the game, reads the tap's output, classifies the lines, publishes them to the app |
 | `llt-inject.exe` | Loads a tap DLL into the game process |
-| `LltTap.Native.dll` | Tap for Unity games that use Mono |
+| `LltTap.Native.dll` | Tap for Unity games that use Mono. Not usable with the current 0.1.0 download: `LltTap.Managed.dll` is not in the archive |
 | `LltTap.Il2Cpp.dll` | Tap for Unity games that use IL2CPP |
 | `LltUnrealShim.dll` | Tap for Unreal Engine 4.27 and 5.4 |
 | `tap-ue4ss\Scripts\main.lua` | Optional UE4SS mod for Unreal games |

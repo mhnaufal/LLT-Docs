@@ -11,8 +11,10 @@ The companion carries one tap per engine. `tapdriver.exe --check` lists the taps
 | Engine | Tap | Notes |
 | --- | --- | --- |
 | Unreal Engine 4.27 and 5.4 | `LltUnrealShim.dll`, plus the optional UE4SS Lua mod in `tap-ue4ss\` | Tested on single-player titles |
-| Unity, Mono | `LltTap.Native.dll` | Needs `LltTap.Managed.dll` beside it |
+| Unity, Mono | `LltTap.Native.dll` | Needs `LltTap.Managed.dll` beside it. That file is not in the current 0.1.0 download, so Unity Mono games do not work yet |
 | Unity, IL2CPP | `LltTap.Il2Cpp.dll` | |
+
+**Unity Mono games do not work with the current download (0.1.0).** `LltTap.Native.dll` starts `LltTap.Managed.dll`, and that file is not in `LLT-Game-Injection-0.1.0.zip`. `tapdriver.exe --check` still says `exists` for `unity.mono`, because the check only looks for `LltTap.Native.dll`. Unity IL2CPP games and Unreal Engine 4.27 and 5.4 games are not affected.
 
 ## Why a game shows no text
 
