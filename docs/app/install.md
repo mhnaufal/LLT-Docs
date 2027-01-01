@@ -9,7 +9,7 @@ description: Requirements, install the free test version, the Microsoft Store la
 ## Requirements
 
 - Windows 11 (build 22000 or newer), 64-bit.
-- An NVIDIA GPU is optional. The CUDA package uses a supported NVIDIA card. Every other PC uses the CPU package.
+- An NVIDIA GPU is optional. The CUDA package (not published yet) uses a supported NVIDIA card. Every other PC uses the CPU package.
 
 Nothing else is needed. The OCR and translation engines, and the default language pair, are inside the app package.
 
@@ -38,29 +38,31 @@ The free test version is a test build. It translates until a date 30 days after 
    powershell -ExecutionPolicy Bypass -c "irm https://llt-docs.vercel.app/install.ps1 | iex"
    ```
 
-3. Read the plan. The installer shows the package it will install, for example `1.1.0-cpu` or `1.1.0-cuda`, and the reason for the choice.
-4. Answer the question. Type `Y` to install, `N` to cancel, or type `cpu` or `cuda` to choose the other package.
-5. The installer downloads the package and the Windows frameworks, then checks them. The download can take a long time. The check can take a few minutes, in particular for the CUDA package.
+3. Read the plan. The installer shows the package it will install, for example `1.1.2-cpu`, and the reason for the choice.
+4. Answer the question. Type `Y` to install or `N` to cancel. When both packages are published (CPU and CUDA), you can also type `cpu` or `cuda` to choose the other package.
+5. The installer downloads the package and the Windows frameworks, then checks them. The download can take a long time. The check can take a few minutes.
 6. Windows shows an administrator prompt that names Windows PowerShell, to add the test certificate. Select **Yes**. This prompt comes after the download, so look at the PC again after a while. If the certificate is already on this PC, no prompt appears.
 7. Wait until the installer says that the app is installed.
 8. Start the app from the Start menu: **Live Local Translator**.
 
-The download is about DOWNLOAD_SIZE_CPU MB for the CPU package and about DOWNLOAD_SIZE_CUDA MB for the CUDA package. The installer also downloads the Windows frameworks that the app needs. Free disk space needed: about FREE_SPACE_CPU for the CPU package and about FREE_SPACE_CUDA for the CUDA package.
+The download is about 1.5 GB for the CPU package. The installer also downloads the Windows frameworks that the app needs. Free disk space needed: about 4.5 GB for the CPU package. The CUDA package is not published yet; its download size and free space will be added here when it is.
 
 The installer script is not signed. You can read it first at https://llt-docs.vercel.app/install.ps1.
 
 ### CPU or CUDA
 
-The installer looks at the graphics card of this PC. It suggests the CUDA package only when the PC has a supported NVIDIA card and a new enough driver:
+**Only the CPU package is published today.** The first public test release is `1.1.2-cpu`. The CUDA package comes later. On a PC with a supported NVIDIA card, the installer still uses the CPU package for now and says that no CUDA package is published yet. Type `Y` to install.
+
+When the CUDA package is published, the installer will suggest it only when the PC has a supported NVIDIA card and a new enough driver:
 
 - Compute capability 7.5, 8.6, 8.9 or 12.0: GeForce GTX 16, RTX 20, RTX 30, RTX 40 or RTX 50 series.
 - NVIDIA driver 580 or newer.
 
 For every other PC, the installer suggests the CPU package. This includes PCs with an AMD or Intel graphics card. Both packages translate in the same way. CUDA is faster when the PC supports it.
 
-To choose the other package, type `cpu` or `cuda` at the question. The installer shows the plan again for your choice. If you choose `cuda` on a PC without a supported card, the installer warns you that the app would use the CPU instead.
+When both packages are published, you can type `cpu` or `cuda` at the question to choose the other one. The installer shows the plan again for your choice. If you choose `cuda` on a PC without a supported card, the installer warns you that the app would use the CPU instead.
 
-The version names are `1.1.0-cpu` and `1.1.0-cuda` for release 1.1.0. **Settings > About** shows the version that is installed. Later releases use the same form, for example `1.1.1-cpu` and `1.1.1-cuda`.
+The version name is the release number plus the package type: the first public test release is `1.1.2-cpu`. When the CUDA package is published it will be `1.1.2-cuda`, and later releases use the same form, for example `1.2.0-cpu` and `1.2.0-cuda`. **Settings > About** shows the version that is installed.
 
 ### The test certificate
 
@@ -76,9 +78,11 @@ If you select **No** at the administrator prompt, the app and the certificate ar
 
 ### Update
 
-To update to a newer test build, run the same line again. The installer keeps the package type that you have. For example, a PC with `1.1.0-cpu` gets the CPU package of the new release. Your settings, dictionary and models stay.
+To update to a newer test build, run the same line again. The installer keeps the package type that you have. For example, a PC with `1.1.2-cpu` gets the CPU package of the new release. Your settings, dictionary and models stay.
 
-To switch the package type after the install, no question appears. The installer shows a line to paste. Paste that line to switch between the CPU and CUDA packages.
+If you installed an earlier test build with a longer test line (for example a line that also set `LLT_VARIANT` or used a test address), you do not need that line again: the normal short line above updates the app. The installer reads the installed version from Windows, keeps the package type you have and replaces the older build.
+
+When both packages are published, to switch the package type after the install, no question appears. The installer shows a line to paste. Paste that line to switch between the CPU and CUDA packages.
 
 ### Uninstall
 

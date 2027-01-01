@@ -8,6 +8,8 @@ description: Install LLT Caption Tap in Chrome, Edge or Firefox, and understand 
 
 **LLT Caption Tap** is a browser add-on. It takes the caption line that a video page is already showing and hands it to the app on the same computer. The app translates it and shows the result in its own overlay. With the app's Video view open, the add-on also hands over the video's transcript and lets the app control playback.
 
+[Watch the 26-second trailer](https://www.youtube.com/watch?v=4RE7eiwabPs) on YouTube.
+
 ## What it does
 
 - On **YouTube**, it reads the caption line that the player shows.
