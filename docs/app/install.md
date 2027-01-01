@@ -62,7 +62,7 @@ For every other PC, the installer suggests the CPU package. This includes PCs wi
 
 When both packages are published, you can type `cpu` or `cuda` at the question to choose the other one. The installer shows the plan again for your choice. If you choose `cuda` on a PC without a supported card, the installer warns you that the app would use the CPU instead.
 
-The version name is the release number plus the package type: the first public test release is `1.1.2-cpu`. When the CUDA package is published it will be `1.1.2-cuda`, and later releases use the same form, for example `1.2.0-cpu` and `1.2.0-cuda`. **Settings > About** shows the version that is installed.
+The version name is the release number plus the package type: the first public test release is `1.1.2-cpu`. Later releases, including the CUDA package when it is published, use the same form, for example `1.2.0-cpu` and `1.2.0-cuda`. Every uploaded build gets its own release number. **Settings > About** shows the version that is installed.
 
 ### The test certificate
 
