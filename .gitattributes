@@ -1,1 +1,2 @@
 static/install.ps1 -text
+static/latest.json -text

@@ -1,0 +1,37 @@
+{
+    "schema":  1,
+    "release":  "1.1.2",
+    "minBuild":  22000,
+    "testBuildEnds":  "2027-01-31",
+    "packages":  {
+                     "cpu":  {
+                                 "version":  "1.1.2.1",
+                                 "label":  "1.1.2-cpu",
+                                 "name":  "LiveLocalTranslator_1.1.2-cpu_x64.msix",
+                                 "url":  "https://llt-download.livelocaltranslator.workers.dev/1.1.2/LiveLocalTranslator_1.1.2-cpu_x64.msix",
+                                 "size":  1464969439,
+                                 "sha256":  "33b1eaa88d6c22b80d77b2fb32c48a23d56547f65803c1f20c9e1344c42fbc06",
+                                 "freeBytes":  4404776723
+                             }
+                 },
+    "dependencies":  [
+                         {
+                             "name":  "Microsoft.VCLibs.x64.14.00.appx",
+                             "url":  "https://llt-download.livelocaltranslator.workers.dev/1.1.2/Microsoft.VCLibs.x64.14.00.appx",
+                             "size":  896581,
+                             "sha256":  "9c17b521f9d690a1f504da5108ed6eec5669eb3a8fd1331eef43e40d84e74283"
+                         },
+                         {
+                             "name":  "Microsoft.VCLibs.x64.14.00.Desktop.appx",
+                             "url":  "https://llt-download.livelocaltranslator.workers.dev/1.1.2/Microsoft.VCLibs.x64.14.00.Desktop.appx",
+                             "size":  6757465,
+                             "sha256":  "077a3d1a5d0622bd3004dca85f5e192d6e98ec79b83d4aa06766759ea6c09c3d"
+                         },
+                         {
+                             "name":  "Microsoft.WindowsAppRuntime.2.msix",
+                             "url":  "https://llt-download.livelocaltranslator.workers.dev/1.1.2/Microsoft.WindowsAppRuntime.2.msix",
+                             "size":  48675401,
+                             "sha256":  "c1f5c71cf3a87cfb824c6257f4c1ee8787833b84fcc7dbd18c129786574f11b9"
+                         }
+                     ]
+}
