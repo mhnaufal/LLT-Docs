@@ -27,6 +27,7 @@
 #       LLT_INSTALL_DRYRUN=1  stops before step 9 (the certificate step)
 #       LLT_VARIANT=cpu|cuda  force the package instead of the suggestion
 #       LLT_YES=1             skip the Y/N question
+#       LLT_RETRY_WAIT_SCALE  test hook: multiplies the retry waits (0 = no sleep); default 1
 #   - The certificate constants are the PUBLIC certificate only (subject CN=LENOVO, thumbprint below), taken from
 #     the signer of the existing 1.0.0.1 test package. No private key, no store write here.
 #   - The parts take their inputs as parameters (OS info, GPU info, installed package, manifest text, today), so the
@@ -393,8 +394,43 @@ function Get-LltSha256Lower {
     return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 
-# Downloads one file with curl.exe to <folder>\<name>.part (resume, retries, visible progress), checks size and
-# SHA-256, and renames it to <name>. A full .part goes straight to the check. A mismatch deletes the .part and stops.
+# T-312: which curl / HTTP failures are worth another try. Connection-type curl errors only (DNS, connect, reset,
+# partial body, timeout, SSL connect), and HTTP 408, 429 and 5xx. A certificate error (60), a protocol violation, a
+# disk write error (23) or any other HTTP error (404 with --fail gives exit 22 and status 404) stops at once.
+function Test-LltRetryableExit {
+    param([int]$ExitCode)
+    return @(5, 6, 7, 16, 18, 28, 35, 52, 55, 56, 92) -contains $ExitCode
+}
+function Test-LltRetryableHttp {
+    param([string]$Status)
+    if ($Status -notmatch '^[1-5][0-9][0-9]$') { return $false }
+    $code = [int]$Status
+    return ($code -eq 408) -or ($code -eq 429) -or (($code -ge 500) -and ($code -le 599))
+}
+# With --fail every HTTP error gives curl exit 22, so the status code comes from --write-out %{http_code}.
+function Test-LltRetryableDownload {
+    param([int]$ExitCode, [string]$HttpStatus = '')
+    if ($ExitCode -eq 22) { return (Test-LltRetryableHttp $HttpStatus) }
+    return (Test-LltRetryableExit $ExitCode)
+}
+# The retry wait in seconds. LLT_RETRY_WAIT_SCALE is the test hook (0 = return at once); default 1.
+function Start-LltRetryWait {
+    param([double]$Seconds)
+    $scale = 1.0
+    $text = [string]$env:LLT_RETRY_WAIT_SCALE
+    if ($text -ne '') {
+        $parsed = 0.0
+        if ([double]::TryParse($text, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$parsed)) { $scale = $parsed }
+    }
+    $ms = [int]($Seconds * 1000 * $scale)
+    if ($ms -gt 0) { Start-Sleep -Milliseconds $ms }
+}
+
+# Downloads one file with curl.exe to <folder>\<name>.part (resume, visible progress), checks size and SHA-256, and
+# renames it to <name>. A full .part goes straight to the check. A mismatch deletes the .part and stops.
+# T-312: the retry loop is our own. curl --retry does not cover exit 56 or 35 (connection reset during the body),
+# --retry-all-errors is missing from older Windows curl, and curl's own retry can drop the bytes of the failed
+# attempt. Each attempt starts curl with --continue-at -, so it continues from the current .part size.
 function Get-LltVerifiedFile {
     param([string]$Url, [string]$Name, [long]$Size, [string]$Sha256, [string]$Folder, [bool]$AllowLocalHttp = $false)
     $final = Join-Path $Folder $Name
@@ -416,8 +452,45 @@ function Get-LltVerifiedFile {
         # allowed only for the 127.0.0.1 test manifest.
         $proto = '=https'
         if ($AllowLocalHttp -and (([Uri]$Url).Host -eq '127.0.0.1')) { $proto = '=http,https' }
-        & $curl.Source -q --location --fail --retry 3 --retry-delay 2 --proto $proto --proto-redir $proto --continue-at - --output $part $Url
-        if ($LASTEXITCODE -ne 0) { throw "The download of $Name failed (curl exit code $LASTEXITCODE). Run the command again to resume it." }
+        # T-312 limits: waits 2, 5, 10, 20, 30 s, then 30 s. Stop after 6 attempts in a row that added no bytes; an
+        # attempt that made the .part larger resets the count. A connect attempt gets 15 s; a transfer under
+        # 1 KB/s for 30 s is a stalled connection (curl exit 28). Slow working links (well above 1 KB/s) never
+        # trip the stall limit.
+        $waits = @(2, 5, 10, 20, 30, 30)
+        $attempts = 0
+        $noProgress = 0
+        while ($true) {
+            $attempts++
+            $before = 0
+            if (Test-Path -LiteralPath $part) { $before = (Get-Item -LiteralPath $part).Length }
+            # Progress stays visible: curl writes it to stderr; only the HTTP status code on stdout is captured.
+            $eap = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+                $codeLines = & $curl.Source -q --location --fail --connect-timeout 15 --speed-limit 1024 --speed-time 30 --proto $proto --proto-redir $proto --continue-at - --output $part --write-out '%{http_code}' $Url
+            }
+            finally { $ErrorActionPreference = $eap }
+            $curlExit = $LASTEXITCODE
+            $httpStatus = ([string]::Join('', @($codeLines))).Trim()
+            if ($curlExit -eq 0) { break }
+            $after = 0
+            if (Test-Path -LiteralPath $part) { $after = (Get-Item -LiteralPath $part).Length }
+            $reason = "curl exit code $curlExit"
+            if (($curlExit -eq 22) -and ($httpStatus -match '^[1-5][0-9][0-9]$')) { $reason = "HTTP $httpStatus (curl exit code 22)" }
+            if (-not (Test-LltRetryableDownload $curlExit $httpStatus)) {
+                throw "The download of $Name failed: $reason. Run the command again to resume it."
+            }
+            if ($after -gt $before) { $noProgress = 0 } else { $noProgress++ }
+            if ($noProgress -ge 6) {
+                throw "The download of $Name failed: 6 attempts in a row added no bytes ($reason). Run the command again to resume it."
+            }
+            $n = [Math]::Max(1, $noProgress)
+            $delay = $waits[[Math]::Min($n - 1, $waits.Count - 1)]
+            $atMb = [long][Math]::Round($after / 1000000.0)
+            $totalMb = [long][Math]::Round($Size / 1000000.0)
+            Write-Host ("Connection lost at {0} MB of {1} MB. Trying again in {2} seconds ({3} of {4})." -f $atMb, $totalMb, $delay, $n, 6)
+            Start-LltRetryWait $delay
+        }
     }
     # The check runs here, inside the download function, after this file has arrived and before the next one is
     # fetched. The caller prints "Downloading..." first.
@@ -560,13 +633,43 @@ function Invoke-LltInstall {
         # The manifest is fetched with curl.exe and the same protocol rules as the files: https only, and a redirect
         # cannot leave https (http is allowed only for the 127.0.0.1 test manifest). Invoke-WebRequest would follow
         # a redirect from https to http.
+        # T-312: the same retry rules with fewer attempts (4 in total, waits 2, 5, 10 s), always from the start.
+        # The body goes to a temp file and curl's error text to another, so a failure is one plain line and never
+        # PowerShell's NativeCommandError block.
         $curlExe = Get-Command 'curl.exe' -ErrorAction SilentlyContinue
         if (-not $curlExe) { throw 'curl.exe was not found.' }
         $mProto = '=https'
         if ($localTest) { $mProto = '=http,https' }
-        $manifestLines = @(& $curlExe.Source -q --silent --show-error --fail --location --proto $mProto --proto-redir $mProto $urlText 2>&1)
-        if ($LASTEXITCODE -ne 0) { throw "Could not read latest.json from ${urlText}: $(($manifestLines | Out-String).Trim())" }
-        $manifestText = ($manifestLines | Out-String)
+        $mWaits = @(2, 5, 10)
+        $mAttempt = 0
+        $manifestBody = Join-Path ([IO.Path]::GetTempPath()) ('llt-latest-' + [Guid]::NewGuid().ToString('N') + '.json')
+        $manifestErr = $manifestBody + '.err'
+        try {
+            while ($true) {
+                $mAttempt++
+                $eap = $ErrorActionPreference
+                $ErrorActionPreference = 'Continue'
+                try {
+                    $mcode = & $curlExe.Source -q --silent --show-error --fail --location --connect-timeout 15 --speed-limit 1024 --speed-time 30 --proto $mProto --proto-redir $mProto --output $manifestBody --write-out '%{http_code}' $urlText 2>$manifestErr
+                }
+                finally { $ErrorActionPreference = $eap }
+                $mExit = $LASTEXITCODE
+                $mHttp = ([string]::Join('', @($mcode))).Trim()
+                if ($mExit -eq 0) { $manifestText = Get-Content -Raw -LiteralPath $manifestBody; break }
+                $mReason = "curl exit code $mExit"
+                if (($mExit -eq 22) -and ($mHttp -match '^[1-5][0-9][0-9]$')) { $mReason = "HTTP $mHttp (curl exit code 22)" }
+                if (-not (Test-LltRetryableDownload $mExit $mHttp)) {
+                    throw "Could not read latest.json from ${urlText}: $mReason."
+                }
+                if ($mAttempt -ge 4) {
+                    throw "Could not read latest.json from ${urlText}: $mReason, still failing after 4 attempts."
+                }
+                $mDelay = $mWaits[[Math]::Min($mAttempt - 1, $mWaits.Count - 1)]
+                Write-Host "Could not read latest.json yet ($mReason). Trying again in $mDelay seconds ($mAttempt of 3)."
+                Start-LltRetryWait $mDelay
+            }
+        }
+        finally { Remove-Item -LiteralPath $manifestBody, $manifestErr -Force -ErrorAction SilentlyContinue }
     }
     $m = Test-LltManifest $manifestText $localTest
     if ([int]$OsInfo.WindowsBuild -lt [int]$m.minBuild) {
